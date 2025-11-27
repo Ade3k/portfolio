@@ -1,0 +1,29 @@
+<h1>Bienvenue sur mon {{ title }}</h1>
+
+<p>Le web comme terrain de création</p>
+
+@for (item of projects; track $index) {
+  <mat-card class="example-card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>{{ item.name }}</mat-card-title>
+    </mat-card-header>
+
+    <img
+      mat-card-image
+      src="{{ item.img }}"
+      alt="{{ item.name }}"
+    />
+
+    <mat-card-content>
+      <p>
+        {{ item.description }}
+      </p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <a matButton="outlined" [href]="item.link" target="_blank">Link</a>
+    </mat-card-actions>
+  </mat-card>
+}
+
+<router-outlet />
