@@ -9,15 +9,15 @@ import { Product } from '../projects';
 export class ProjectsService {
 
   private http = inject(HttpClient);
-  private projects = signal<Product[]>([]);
+  projects = signal<Product[]>([]);
   private apiUrl = 'http://localhost:3000/projects'; 
   
-  getProjects(): Observable<any> {
+  getProjects(): Observable<Product[]> {
     return this.http.get<Product[]>(this.apiUrl).pipe(tap(data => this.projects.set(data)));
   }
 
   getProject(id: number) : Observable<Product> {
-    return this.http.get<Product>(`${this.apiUrl}/${id}`).pipe(tap(data => {data}));
+    return this.http.get<Product>(`${this.apiUrl}/${id}`);
   }
 
   constructor() { }
